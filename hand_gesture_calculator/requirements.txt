@@ -1,0 +1,1837 @@
+ID: 2151031 Page No: 1 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 1 Exp. Name: Creating a Basic Webpage
+Using HTML and CSS
+Date: 2026-01-
+31
+Aim:
+You are required to create a webpage using HTML and CSS based on the following
+requirements. Except for the values explicitly mentioned (such as colors, fonts, and text
+that are fixed), all remaining content can be of your own choice.
+a. HTML Content Requirements (index.html)
+1. Add a heading with the text “My Department”
+2. Write one paragraph describing your department
+3. Create two lists:
+• One unordered list with 2 special programs offered by the department
+• One ordered list with 2 facilities available in the department
+b. CSS Styling Requirements (style.css)
+• Change the background color of the webpage to rgb(255, 255, 255).
+• Apply the font Arial, sans-serif to both the heading and the paragraph.
+• Make one word in the paragraph italic.
+• Make one word in the paragraph underlined.
+• Apply the color rgb(0, 0, 255) to one keyword in the paragraph.
+c. Hyperlink Requirements
+1. Create two hyperlinks using the <a> tag:
+• One hyperlink on the text “LAN” that opens "lan.html".
+• One hyperlink on the text “Wi-Fi” that opens "wifi.html".
+d. Image Hyperlink Requirement
+• Insert the image "logo.svg" and make it a hyperlink so that clicking on the image
+redirects to "image.html".
+e. Anchor Link Requirement
+• At the bottom of the page, add a link to navigate to the top of the page using an
+anchor link.
+Source Code:
+ID: 2151031 Page No: 2 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+ <title>My Department</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+ <!-- Write the code for heading and paragraph -->
+<!-- Heading and paragraph-->
+<h1>My Department</h1>
+<p>
+The Department of Computer Science focuses on <i>
+innovative </i> learning , provides <u> practical </u> knowledge, and
+emphasizes <span class="blue"> technology </span> for student scuccess.
+</p>
+ <h2>Special Programs</h2>
+ <!-- Write the code for unordered list -->
+<!-- Unordered list-->
+<ul>
+<li> Computer Science and Engineering</li>
+<li> Data Science </li>
+</ul>
+ <h2>Facilities</h2>
+ <!-- Write the code for ordered list -->
+ <!--Ordered list-->
+<ol>
+<li> Computer Laboratories</li>
+<li> High speed Internet </li>
+</ol>
+ <!-- Write the code for hyperlinks -->
+ <!-- Hyperlinks-->
+<p>
+Our department provides high speed
+<a href="lan.html">LAN</a> and
+<a href="wifi.html">Wi-Fi</a>
+ </p>
+<!-- Image hyperlink-->
+<a href ="image.html">
+<!-- Write the code for image hyperlink -->
+ <img src="logo.svg" alt=" Computer Science Department" width="300">
+</a>
+<br>
+ID: 2151031 Page No: 3 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+<br>
+<!-- Write the code to naviagate to top -->
+<!--Anchor link-->
+<a href="#top">Go to Top</a>
+</body>
+</html> style.css
+/* Write your code here */
+body{
+background-color:rgb(255,255,255);
+}
+h1,p{font-family:Arial,sans-serif;}
+.italic-word {
+font-style:italic;
+}
+.underline-word{
+text-decoration:underline;
+}
+.blue{
+color:rgb(0,0,255);
+}
+ID: 2151031 Page No: 4 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 2
+Exp. Name: Understanding HTTP
+Communication
+Date: 2026-01-
+31
+Aim:
+Complete the given HTML page by writing the required JavaScript code inside the
+<script> tag to send a network request to a server, so that the request can be observed
+in the browser’s Network tab.
+Requirements:
+1. An HTML page is provided with:
+• One form and a button to send a request
+2. Inside the <script> tag:
+• You need to implement a JavaScript function to send a request to a fixed URL is
+already provided.
+3. Use the following URL to send the request:
+https://learn.codetantra.com
+3. When the button is clicked:
+• The JavaScript function should send a request to the given URL using fetch.
+Source Code:
+ID: 2151031 Page No: 5 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Network Request Demo</title>
+</head>
+<body>
+ <h1>Send Network Request</h1>
+ <form>
+ <button type="button" onclick="sendRequest()">Send
+Request</button>
+ </form>
+ <script>
+ // Write your code here...
+function sendRequest()
+{
+fetch("https://learn.codetantra.com").then(response => {
+console.log("Request sent successfully");
+})
+.catch(error =>{
+console.error("Error sending
+request:",error);
+});
+}
+document.getElementById("requestForm").addEventListener("submit",sendRequest);
+</script>
+</body>
+</html>
+ID: 2151031 Page No: 6 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 3
+Exp. Name: Registration Form
+Validation Using JavaScript
+Date: 2026-02-
+09
+Aim:
+You are required to create a registration form using HTML and JavaScript and perform
+basic form validation.
+HTML Requirements
+1. The provided HTML already contains a registration form with the following input field
+IDs:
+• name
+• email
+• phone
+• password
+• confirmPassword
+2. A Register button calls the JavaScript function submitForm().
+3. Error message placeholders with the following IDs:
+• nameError
+• emailError
+• phoneError
+• passwordError
+• confirmError
+Write JavaScript code in the given JavaScript file to implement the following:
+a. Validation Rules
+• Email must contain @ and (.).
+• Phone number must contain exactly 10 digits.
+• Password must be at least 8 characters long.
+• Password and Confirm Password must match.
+b. Error Message Display Requirement
+1. If any input field is empty, display the error message "Required" below that field.
+2. If the field is not empty but fails validation, display the following error messages:
+• Email → "Invalid Email"
+• Phone Number → "Invalid Phone"
+• Password → "Password too short"
+• Confirm Password → "Passwords do not match"
+c. Background Color Change on Focus
+Within the submitForm() function to implement the following behavior:
+• When an input field gains focus, change its background color to #e6f7ff
+• When the input field loses focus, restore its original background color
+Return Value Requirement
+• The function submitForm() must return "Valid" if all validations pass
+ID: 2151031 Page No: 7 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+• It must return "Invalid" if any validation fails
+Source Code:
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Registration Form</title>
+ <script src="script.js"></script>
+</head>
+<body>
+ <h1>Registration Form</h1>
+ <form>
+ <label>Name:</label><br>
+ <input type="text" id="name"><br>
+ <span id="nameError"></span><br><br>
+ <label>Email:</label><br>
+ <input type="text" id="email"><br>
+ <span id="emailError"></span><br><br>
+ <label>Phone Number:</label><br>
+ <input type="text" id="phone"><br>
+ <span id="phoneError"></span><br><br>
+ <label>Password:</label><br>
+ <input type="password" id="password"><br>
+ <span id="passwordError"></span><br><br>
+ <label>Confirm Password:</label><br>
+ <input type="password" id="confirmPassword"><br>
+ <span id="confirmError"></span><br><br>
+ <button type="button" onclick="submitForm()">Register</button>
+ </form>
+</body>
+</html>
+ID: 2151031 Page No: 8 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+script.js
+function submitForm() {
+ var name = document.getElementById("name");
+var email = document.getElementById("email");
+var phone = document.getElementById("phone");
+var password = document.getElementById("password");
+var confirmPassword =
+document.getElementById("confirmPassword");
+var nameError = document.getElementById("nameError");
+var emailError = document.getElementById("emailError");
+var phoneError = document.getElementById("phoneError");
+var passwordError = document.getElementById("passwordError");
+var confirmError = document.getElementById("confirmError");
+var isValid = true;
+var inputs = [name, email, phone, password, confirmPassword];
+inputs.forEach(function (input) {
+input.onfocus = function () {
+input.style.backgroundColor = "#e6f7ff";
+};
+input.onblur = function () {
+input.style.backgroundColor = "";
+};
+});
+nameError.innerHTML = "";
+emailError.innerHTML = "";
+phoneError.innerHTML = "";
+passwordError.innerHTML = "";
+confirmError.innerHTML = "";
+if (name.value.trim() === "") {
+nameError.innerHTML = "Required";
+isValid = false;
+}
+if (email.value.trim() === ""){
+emailError.innerHTML = "Required";
+isValid = false;
+} else if
+(!email.value.includes("@")||!email.value.includes(".")) {
+emailError.innerHTML ="Invalid Email";
+isValid = false;
+ID: 2151031 Page No: 9 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+}
+if (phone.value.trim() === "") {
+phoneError.innerHTML = "Required";
+isValid = false;
+} else if (phone.value.length !== 10 || isNaN(phone.value)) {
+phoneError.innerHTML = "Invalid Phone";
+isValid = false;
+}
+if (password.value.trim() === "") {
+passwordError.innerHTML = "Required";
+isValid = false;
+} else if (password.value.length < 8) {
+passwordError.innerHTML = "Password too short";
+isValid = false;
+}
+if (confirmPassword.value.trim() === "") {
+confirmError.innerHTML = "Required";
+isValid = false;
+} else if (password.value !== confirmPassword.value) {
+confirmError.innerHTML = "Passwords do not match";
+isValid = false;
+}
+if (isValid)
+{ return "Valid"; }
+else
+{ return "Invalid"; }
+}
+ID: 2151031 Page No: 10 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 4
+Exp. Name: Dynamic Student
+Management Using DHTML, JavaScript,
+and JSON
+Date: 2026-02-
+09
+Aim:
+You are given a complete HTML page and a JSON data structure containing student
+details.
+You are required to write only the JavaScript code to dynamically manage and display
+student data using DHTML (DOM manipulation), JavaScript, and event handling.
+The provided HTML already contains:
+1. Table
+• A table with ID: studentTable
+• Table body with ID: tableBody
+2. Input Fields
+• Search input field with ID: searchInput
+• Name input field with ID: name
+• Age input field with ID: age
+• Course input field with ID: course
+3. Buttons
+• Button to Add Student → calls addStudent()
+• Button to Search Students → calls searchStudent()
+The student data is stored as an array of objects in the following format:
+[
+{ "name": "Alice", "age": 20, "course": "CSE" },
+{ "name": "Bob", "age": 22, "course": "ECE" }
+]
+Write JavaScript code to implement the following:
+a. Display JSON Data Using DHTML
+• Load the student data from the JSON array.
+• Dynamically display all student records in the HTML table using DOM
+manipulation.
+b. Add and Remove Student Records
+1. When the Add Student button is clicked:
+• Read values from input fields.
+• Add a new student object to the JSON array.
+• Update the table dynamically.
+2. Each table row must contain a Delete button.
+• When clicked, the corresponding student record must be removed.
+• The table must update immediately.
+ID: 2151031 Page No: 11 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+c. Search Functionality
+When the user enters text in the search input and clicks Search:
+• Filter student records based on the Name field.
+• Display only matching records in the table.
+• The function searchStudent() must call the displayStudents() function to display
+the students that match the search criteria.
+d. Modify and Update JSON Data
+1. JavaScript functions must be used to:
+• Add new student objects
+• Remove existing student objects
+2. Changes must be reflected in both:
+• The JSON data
+• The displayed table
+Source Code:
+ID: 2151031 Page No: 12 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Student Records</title>
+</head>
+<body>
+ <h1>Student Records</h1>
+ <input type="text" id="searchInput" placeholder="Search by name">
+ <button type="button" onclick="searchStudent()">Search</button>
+ <br><br>
+ <input type="text" id="name" placeholder="Name">
+ <input type="number" id="age" placeholder="Age">
+ <input type="text" id="course" placeholder="Course">
+ <button type="button" onclick="addStudent()">Add Student</button>
+ <br><br>
+ <table border="1" id="studentTable">
+ <thead>
+ <tr>
+ <th>Name</th>
+ <th>Age</th>
+ <th>Course</th>
+ <th>Action</th>
+ </tr>
+ </thead>
+ <tbody id="tableBody"></tbody>
+ </table>
+<script src="script.js"></script>
+</body>
+</html>
+ID: 2151031 Page No: 13 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+script.js
+// JSON data (student records)
+let students = [
+ { name: "Alice", age: 20, course: "CSE" },
+ { name: "Bob", age: 22, course: "ECE" }
+];
+// Display students in table
+function displayStudents(data) {
+ // Write your code here...
+let tableBody = document.getElementById("tableBody");
+tableBody.innerHTML = "";
+data.forEach(function (student, index){
+let row = document.createElement("tr");
+let nameCell = document.createElement("td");
+nameCell.textContent = student.name;
+let ageCell = document.createElement("td");
+ageCell.textContent = student.age;
+let courseCell = document.createElement("td");
+courseCell.textContent = student.course;
+let actionCell = document.createElement("td");
+let deleteBtn = document.createElement("button");
+deleteBtn.textContent = "Delete";
+deleteBtn.onclick = function () {
+removeStudent(index);
+};
+actionCell.appendChild(deleteBtn);
+row.appendChild(nameCell);
+row.appendChild(ageCell);
+row.appendChild(courseCell);
+row.appendChild(actionCell);
+tableBody.appendChild(row);
+});
+}
+// Load initial data
+displayStudents(students);
+// Add new student
+function addStudent() {
+ // Write your code here...
+ let name = document.getElementById("name").value;
+let age = document.getElementById("age").value;
+let course = document.getElementById("course").value;
+ID: 2151031 Page No: 14 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+if (name === "" || age === "" || course === "") {
+alert("All fields are required");
+return;
+}
+let newStudent = {
+name: name,
+age: age,
+course: course
+};
+students.push(newStudent);
+displayStudents(students);
+document.getElementById("name").value = "";
+document.getElementById("age").value = "";
+document.getElementById("course").value = "";
+}
+// Remove student
+function removeStudent(index) {
+ // Write your code here...
+ students.splice(index, 1);
+displayStudents(students);
+}
+// Search students by name
+function searchStudent() {
+ let searchText =
+document.getElementById("searchInput").value.toLowerCase();
+ // Write your code here...
+
+if (searchText.length < 3){
+alert("Minimum 3 character required for search")
+return
+}
+let filteredStudents = students.filter(function (student)
+
+{ return student.name.toLowerCase().includes(searchText);
+});
+displayStudents(filteredStudents);
+}
+ID: 2151031 Page No: 15 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 5
+Exp. Name: Servlet-Based Login and
+Logout Application
+Date: 2026-03-
+05
+Aim:
+A company wants a login system where users can log in using their email and password.
+After login, the system should display a welcome message with the user's name. If a user
+enters invalid credentials, an error message should appear. The system should also have a
+logout feature.
+To implement this task, you are given a Java web application built using Jakarta Servlet
+API and deployed on Apache Tomcat.
+A servlet named LoginServlet is already created inside the package:
+com.example.auth
+• The file structure and deployment setup are already completed.
+• The doGet() method is fully implemented and displays the login page (login.jsp).
+• The doPost() method is partially implemented.
+You need to complete only the doPost() method in LoginServlet.java.
+Requirements
+1. Read the form parameters:
+• email
+• password
+2. Perform authentication with below details:
+• Valid email: user@example.com
+• Valid password: password123
+3. If authentication is successful:
+• Set a request attribute named username with value "John Doe"
+• Forward the request to welcome.jsp
+4. If authentication fails:
+• Set a request attribute named error with value "Invalid email or password"
+• Forward the request back to login.jsp
+Important Notes
+• Do NOT modify the class name, package name, or method signatures.
+• Write code only inside the doPost() method.
+Source Code:
+ID: 2151031 Page No: 16 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+login-app/pom.xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ http://maven.apache.org/xsd/maven4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>com.example</groupId>
+ <artifactId>login-app</artifactId>
+ <version>1.0-SNAPSHOT</version>
+ <packaging>war</packaging>
+ <dependencies>
+ <dependency>
+ <groupId>jakarta.servlet</groupId>
+ <artifactId>jakarta.servlet-api</artifactId>
+ <version>5.0.0</version>
+ <scope>provided</scope>
+ </dependency>
+ </dependencies>
+ <build>
+ <finalName>login-app</finalName>
+ </build>
+</project>
+ID: 2151031 Page No: 17 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+login-app/src/main/java/com/example/auth/LoginServlet.java
+package com.example.auth;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+public class LoginServlet extends HttpServlet {
+ @Override
+ protected void doGet(HttpServletRequest request,
+HttpServletResponse response)
+ throws ServletException, IOException {
+ // Show login page on GET
+ request.getRequestDispatcher("login.jsp")
+ .forward(request, response);
+
+}
+ @Override
+ protected void doPost(HttpServletRequest request,
+HttpServletResponse response)
+ throws ServletException, IOException {
+ // Write your code here
+String email=request.getParameter("email");
+String password=request.getParameter("password");
+if("user@example.com".equals(email)&&"password123".equals(password)){
+request.setAttribute("username","John Doe");
+request.getRequestDispatcher("welcome.jsp").forward(request,response); }
+else{
+request.setAttribute("error","Invalid email or password");
+request.getRequestDispatcher("login.jsp").forward(request,response); }
+
+ID: 2151031 Page No: 18 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+
+}
+}login-app/src/main/webapp/WEB-INF/web.xml
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+ version="5.0">
+ <servlet>
+ <servlet-name>LoginServlet</servlet-name>
+ <servlet-class>com.example.auth.LoginServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+ <servlet-name>LoginServlet</servlet-name>
+ <url-pattern>/login</url-pattern>
+ </servlet-mapping>
+</web-app>
+ID: 2151031 Page No: 19 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+login-app/src/main/webapp/login.jsp
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Login</title>
+</head>
+<body>
+<h2>Login</h2>
+<form method="post" action="login">
+ Email:
+ <input type="email" name="email" required /><br/><br/>
+ Password:
+ <input type="password" name="password" required /><br/><br/>
+ <button type="submit">Login</button>
+</form>
+<p style="color:red;">
+ ${error}
+</p>
+</body>
+</html> login-app/src/main/webapp/welcome.jsp
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Welcome</title>
+</head>
+<body>
+<h2>Welcome, ${username}!</h2>
+<a href="login">Logout</a>
+</body>
+</html>
+ID: 2151031 Page No: 20 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 6
+Exp. Name: Servlet Life Cycle
+Demonstration Application
+Date: 2026-03-
+05
+Aim:
+A company wants to understand how the Servlet Life Cycle works in a Java web
+application. You are given a Java web application built using Jakarta Servlet API and
+deployed on Apache Tomcat.
+A servlet named LifeCycleServlet is already created inside the package:
+com.example.lifecycle
+The servlet life cycle methods init() and destroy() are already implemented in the driver
+code to log life cycle events. Your task is to complete only the service() method so that
+the servlet can respond correctly to client requests.
+Service Method Implementation
+You need to write code only inside the service() method to:
+• Set the response content type to text/plain
+• Write the following message to the response:
+Servlet Service Method Executed
+Important Notes
+• Do NOT modify the class name, package name, or file structure
+• Write code only inside the servlet class for service() method
+• Ensure that the servlet returns the specified response to the client by writing the
+output to the response using getWriter().
+Source Code:
+ID: 2151031 Page No: 21 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+lifecycle-app/pom.xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ http://maven.apache.org/xsd/maven4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>com.example</groupId>
+ <artifactId>lifecycle-app</artifactId>
+ <version>1.0-SNAPSHOT</version>
+ <packaging>war</packaging>
+ <dependencies>
+ <dependency>
+ <groupId>jakarta.servlet</groupId>
+ <artifactId>jakarta.servlet-api</artifactId>
+ <version>5.0.0</version>
+ <scope>provided</scope>
+ </dependency>
+ </dependencies>
+ <build>
+ <finalName>lifecycle-app</finalName>
+ </build>
+</project> lifecycle-
+ID: 2151031 Page No: 22 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+app/src/main/java/com/example/lifecycle/LifeCycleServlet.java package com.example.lifecycle;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+public class LifeCycleServlet extends HttpServlet {
+ @Override
+ public void init() throws ServletException {
+ System.out.println("Servlet Initialized");
+
+}
+ @Override
+ protected void service(HttpServletRequest request,
+HttpServletResponse response)
+ throws ServletException, IOException {
+ // Write your code here...
+response.setContentType("text/plain");
+response.getWriter().println("Servlet
+Service Method Executed");
+
+
+}
+ @Override
+ public void destroy() {
+ System.out.println("Servlet Destroyed");
+
+}
+}
+ID: 2151031 Page No: 23 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+lifecycle-app/src/main/webapp/WEB-INF/web.xml
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+ version="5.0">
+ <servlet>
+ <servlet-name>LifeCycleServlet</servlet-name>
+ <servlet-class>com.example.lifecycle.LifeCycleServlet</servletclass>
+ </servlet>
+ <servlet-mapping>
+ <servlet-name>LifeCycleServlet</servlet-name>
+ <url-pattern>/lifecycle</url-pattern>
+ </servlet-mapping>
+</web-app>
+ID: 2151031 Page No: 24 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 7
+Exp. Name: User Registration Using
+JDBC in a Servlet
+Date: 2026-03-
+16
+Aim:
+You are given a Java web application for User Registration developed using Jakarta
+Servlets and JDBC. All required files such as JSP pages, database configuration, and utility
+classes are already provided. You are allowed to write code only inside the given servlet
+file.
+A database is already connected to this application. The JDBC driver is already configured:
+org.apache.derby.jdbc.EmbeddedDriver
+The database connection uses the URL:
+jdbc:derby:/ct/derbydb/jdbcdb;create=true
+A table named users already exists to store user details. You do not need to create the
+database or table.
+When the URL /register is accessed using GET, the registration page is already displayed
+by forwarding the request to register.jsp.
+1. Process Registration
+When the form is submitted using POST, the servlet should
+Read the following request parameters from HttpServletRequest:
+• name
+• email
+• password
+Store the values in the corresponding variables provided in the servlet
+Insert these values into the users table using PreparedStatement
+2. On Successful Registration
+Set the request attributes:
+request.setAttribute("name", name);
+request.setAttribute("email", email);
+Forward the request to result.jsp
+3. If Registration Fails
+Set the request attribute:
+request.setAttribute("error", "Registration failed");
+Forward the request back to register.jsp
+Note:
+• Use PreparedStatement
+• Do not use PrintWriter
+• Do not create database tables
+• Do not modify any other files or any existing code in the given servlet.
+• Write code only in the marked sections as instructed.
+ID: 2151031 Page No: 25 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+• When the question loads initially, you will see a 404 error. Please close and reopen
+the Live View.
+• You can view the page in Live View by clicking the Load icon.
+Source Code:
+ID: 2151031 Page No: 26 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+jdbc-app/pom.xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ http://maven.apache.org/xsd/maven-4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>com.example</groupId>
+ <artifactId>jdbc-app</artifactId>
+ <version>1.0</version>
+ <packaging>war</packaging>
+ <properties>
+ <maven.compiler.source>17</maven.compiler.source>
+ <maven.compiler.target>17</maven.compiler.target>
+ <project.build.sourceEncoding>UTF8</project.build.sourceEncoding>
+ </properties>
+ <dependencies>
+ <dependency>
+ <groupId>jakarta.servlet</groupId>
+ <artifactId>jakarta.servlet-api</artifactId>
+ <version>6.0.0</version>
+ <scope>provided</scope>
+ </dependency>
+ <dependency>
+ <groupId>org.apache.derby</groupId>
+ <artifactId>derby</artifactId>
+ <version>10.16.1.1</version>
+ </dependency>
+ <dependency>
+ <groupId>org.apache.derby</groupId>
+ <artifactId>derbyshared</artifactId>
+ <version>10.16.1.1</version>
+ </dependency>
+ <dependency>
+ <groupId>org.apache.derby</groupId>
+ <artifactId>derbytools</artifactId>
+ <version>10.16.1.1</version>
+ </dependency>
+ID: 2151031 Page No: 27 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+ </dependencies>
+ <build>
+ <finalName>jdbc-app</finalName>
+ <plugins>
+ <plugin>
+ <groupId>org.apache.maven.plugins</groupId>
+ <artifactId>maven-war-plugin</artifactId>
+ <version>3.4.0</version>
+ <configuration>
+ <failOnMissingWebXml>false</failOnMissingWebXml>
+ </configuration>
+ </plugin>
+ </plugins>
+ </build>
+</project>
+ID: 2151031 Page No: 28 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+jdbc-app/src/main/java/com/example/jdbc/DBUtil.java
+package com.example.jdbc;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.sql.SQLException;
+public class DBUtil {
+ private static final String DB_URL =
+"jdbc:derby:/ct/derbydb/jdbcdb;create=true";
+ private static final String SHUTDOWN_URL =
+"jdbc:derby:/ct/derbydb/jdbcdb;shutdown=true";
+ static {
+ try {
+ Class.forName("org.apache.derby.jdbc.EmbeddedDriver");
+ try (Connection con = getConnection();
+ Statement stmt = con.createStatement()) {
+ stmt.executeUpdate(
+ "CREATE TABLE users (" +
+ "id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, " +
+ "name VARCHAR(100), " +
+ "email VARCHAR(100), " +
+ "password VARCHAR(100))"
+ );
+
+}
+ } catch (SQLException e) {
+ // X0Y32: Table already exists
+ if (!"X0Y32".equals(e.getSQLState())) {
+ e.printStackTrace();
+
+}
+ } catch (Exception e) {
+ e.printStackTrace();
+
+}
+
+}
+ public static Connection getConnection() throws Exception {
+ return DriverManager.getConnection(DB_URL);
+
+}
+ public static void shutdown() {
+ID: 2151031 Page No: 29 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+
+try {
+ // Derby throws a specific exception (SQLState 08006 or
+XJ015) on successful shutdown
+ DriverManager.getConnection(SHUTDOWN_URL);
+ } catch (SQLException e) {
+ System.out.println("Derby shutdown initiated: " +
+e.getMessage());
+
+}
+
+}
+}
+ID: 2151031 Page No: 30 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+jdbc-app/src/main/java/com/example/jdbc/RegisterServlet.java
+package com.example.jdbc;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+@WebServlet("/register")
+public class RegisterServlet extends HttpServlet {
+ @Override
+ protected void doGet(HttpServletRequest request,
+HttpServletResponse response)
+ throws ServletException, IOException {
+ // Show registration page
+ request.getRequestDispatcher("register.jsp")
+ .forward(request, response);
+
+}
+ @Override
+ protected void doPost(HttpServletRequest request,
+HttpServletResponse response)
+ throws ServletException, IOException {
+ // Write your code here to read data from parameter;
+ String name = request.getParameter("name");
+ String email = request.getParameter("email");
+ String password = request.getParameter("password");
+
+ try (Connection con = DBUtil.getConnection()) {
+ PreparedStatement deleteStmt = con.prepareStatement(
+ "DELETE FROM users WHERE email = ?"
+ );
+ deleteStmt.setString(1, email);
+ deleteStmt.executeUpdate();
+ // Write your code here to insert fresh record
+ID: 2151031 Page No: 31 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+PreparedStatement ins=con.prepareStatement(
+"INSERT INTO users (name,email,password) VALUES
+(?,?,?)"
+);
+ins.setString(1,name);
+ins.setString(2,email);
+ins.setString(3,password);
+int r=ins.executeUpdate();
+if(r>0){
+request.setAttribute("name",name);
+request.setAttribute("email",email);
+request.getRequestDispatcher("result.jsp").forward(request,response);
+}
+else{
+request.setAttribute("error","Registration failed");
+request.getRequestDispatcher("register.jsp").forward(request,response);
+}
+
+ // Write your code here to pass data to JSP
+ } catch (Exception e) {
+ request.setAttribute("error", e.getMessage());
+ request.getRequestDispatcher("register.jsp")
+ .forward(request, response);
+ }
+ }
+}
+jdbc-app/src/main/webapp/WEB-INF/web.xml
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+ version="6.0">
+ <display-name>JDBC App</display-name>
+</web-app>
+ID: 2151031 Page No: 32 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+jdbc-app/src/main/webapp/register.jsp
+<!DOCTYPE html>
+<html>
+<head>
+ <title>User Registration</title>
+</head>
+<body>
+<h2>User Registration</h2>
+<% if (request.getAttribute("error") != null) { %>
+ <p style="color:red;"><%= request.getAttribute("error") %></p>
+<% } %>
+<form action="register" method="post">
+ Name: <input type="text" name="name" required><br><br>
+ Email: <input type="email" name="email" required><br><br>
+ Password: <input type="password" name="password" required><br><br>
+ <input type="submit" value="Register">
+</form>
+</body>
+</html> jdbc-app/src/main/webapp/result.jsp
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Registration Successful</title>
+</head>
+<body>
+<h2>Registration Successful</h2>
+<p><strong>Name:</strong> <%= request.getAttribute("name") %></p>
+<p><strong>Email:</strong> <%= request.getAttribute("email") %></p>
+</body>
+</html>
+ID: 2151031 Page No: 33 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 8
+Exp. Name: Fetch User Details Using
+JDBC
+Date: 2026-03-
+16
+Aim:
+You are given a Java web application developed using Jakarta Servlets and JDBC to fetch
+user details from a database. All required files such as JSP pages, database configuration,
+utility classes and database initialization code are already provided. You are allowed to
+write code only in the marked section of the given servlet file.
+A database is already connected to this application. The JDBC driver is already configured:
+org.apache.derby.jdbc.EmbeddedDriver
+The database connection uses the URL:
+jdbc:derby:/ct/derbydb/jdbcdb;create=true
+A table named fetch_users already exists to store user details. Required data is already
+inserted into the table. You must not insert, update, delete, or create tables.
+Fetch User Details
+A database connection using DBUtil.getConnection() is already provided. When the URL
+/fetch-user is accessed using HTTP GET, the servlet should:
+1. Create a PreparedStatement to fetch user details from the fetch_users table.
+2. Execute the SQL query using executeQuery().
+3. Retrieve the following columns from the ResultSet:
+• name
+• email
+4. Store the retrieved values as request attributes:
+request.setAttribute("name", name);
+request.setAttribute("email", email);
+(Forwarding the result to the JSP page is already handled in the given servlet code.)
+Note:
+• Use PreparedStatement
+• Do not use PrintWriter
+• Do not create database tables
+• Do not modify any other files or any existing code in the given servlet.
+• Write code only in the marked section as instructed.
+• You can view the page in Live View by clicking the Load icon.
+Source Code:
+ID: 2151031 Page No: 34 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+jdbc-fetch-app/pom.xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ http://maven.apache.org/xsd/maven-4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>com.example</groupId>
+ <artifactId>jdbc-fetch-app</artifactId>
+ <version>1.0</version>
+ <packaging>war</packaging>
+ <properties>
+ <maven.compiler.source>17</maven.compiler.source>
+ <maven.compiler.target>17</maven.compiler.target>
+ <project.build.sourceEncoding>UTF8</project.build.sourceEncoding>
+ </properties>
+ <dependencies>
+ <dependency>
+ <groupId>jakarta.servlet</groupId>
+ <artifactId>jakarta.servlet-api</artifactId>
+ <version>6.0.0</version>
+ <scope>provided</scope>
+ </dependency>
+ <dependency>
+ <groupId>org.apache.derby</groupId>
+ <artifactId>derby</artifactId>
+ <version>10.16.1.1</version>
+ </dependency>
+ <dependency>
+ <groupId>org.apache.derby</groupId>
+ <artifactId>derbyshared</artifactId>
+ <version>10.16.1.1</version>
+ </dependency>
+ <dependency>
+ <groupId>org.apache.derby</groupId>
+ <artifactId>derbytools</artifactId>
+ <version>10.16.1.1</version>
+ </dependency>
+ID: 2151031 Page No: 35 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+ </dependencies>
+ <build>
+ <finalName>jdbc-fetch-app</finalName>
+ <plugins>
+ <plugin>
+ <groupId>org.apache.maven.plugins</groupId>
+ <artifactId>maven-war-plugin</artifactId>
+ <version>3.4.0</version>
+ <configuration>
+ <failOnMissingWebXml>false</failOnMissingWebXml>
+ </configuration>
+ </plugin>
+ </plugins>
+ </build>
+</project>
+ID: 2151031 Page No: 36 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+jdbc-fetch-app/src/main/java/com/example/jdbc/DBUtil.java
+package com.example.jdbc;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.sql.SQLException;
+public class DBUtil {
+ private static final String DB_URL =
+ "jdbc:derby:/ct/derbydb/jdbcdb;create=true";
+ private static final String SHUTDOWN_URL =
+ "jdbc:derby:/ct/derbydb/jdbcdb;shutdown=true";
+ static {
+ try {
+ Class.forName("org.apache.derby.jdbc.EmbeddedDriver");
+ // 1️⃣ Create table if not exists
+ try (Connection con = getConnection();
+ Statement stmt = con.createStatement()) {
+ stmt.executeUpdate(
+ "CREATE TABLE fetch_users (" +
+ "id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, "
++
+ "name VARCHAR(100), " +
+ "email VARCHAR(100))"
+ );
+ } catch (SQLException e) {
+ // X0Y32 → table already exists (OK)
+ }
+ // 2️⃣ Reference-style reset (CLEAN STATE)
+ try (Connection con = getConnection();
+ Statement stmt = con.createStatement()) {
+ // Clear table
+ stmt.executeUpdate("DELETE FROM fetch_users");
+ // Insert deterministic row
+ stmt.executeUpdate(
+ID: 2151031 Page No: 37 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+ "INSERT INTO fetch_users(name, email) " +
+ "VALUES ('John Doe', 'john@example.com')"
+ );
+
+}
+ } catch (Exception e) {
+ e.printStackTrace();
+
+}
+
+}
+ public static Connection getConnection() throws Exception {
+ return DriverManager.getConnection(DB_URL);
+
+}
+ public static void shutdown() {
+ try {
+ DriverManager.getConnection(SHUTDOWN_URL);
+ } catch (SQLException e) {
+ System.out.println("Derby shutdown initiated");
+
+}
+
+}
+}jdbc-fetch-
+ID: 2151031 Page No: 38 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+app/src/main/java/com/example/jdbc/FetchUserServlet.java package com.example.jdbc;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+@WebServlet("/fetch-user")
+public class FetchUserServlet extends HttpServlet {
+ @Override
+ protected void doGet(HttpServletRequest request,
+ HttpServletResponse response)
+ throws ServletException, IOException {
+ try (Connection con = DBUtil.getConnection()) {
+ // ===== WRITE YOUR CODE HERE =====
+ // 1. Create PreparedStatement to fetch name and email
+PreparedStatement
+pstmt=con.prepareStatement("SELECT name,email FROM fetch_users");
+ // 2. Execute the query
+ResultSet rs=pstmt.executeQuery();
+ // 3. Retrieve name and email from ResultSet
+String name=null,email=null;
+ // 4. Store them as request attributes
+if(rs.next()){
+name=rs.getString("name");
+email=rs.getString("email");
+}
+ // ================================
+request.setAttribute("name",name);
+request.setAttribute("email",email);
+rs.close(0;
+pstmt.close(0;))
+ID: 2151031 Page No: 39 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+
+ request.getRequestDispatcher("result.jsp")
+ .forward(request, response);
+ } catch (Exception e) {
+ request.setAttribute("error", "Fetch failed");
+ request.getRequestDispatcher("result.jsp")
+ .forward(request, response);
+
+}
+
+}
+}jdbc-fetch-app/src/main/webapp/WEB-INF/web.xml
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+ version="6.0">
+ <display-name>JDBC Fetch App</display-name>
+</web-app> jdbc-fetch-app/src/main/webapp/result.jsp
+<!DOCTYPE html>
+<html>
+<head>
+ <title>User Details</title>
+</head>
+<body>
+<h2>User Details</h2>
+<p><strong>Name:</strong> <%= request.getAttribute("name") %></p>
+<p><strong>Email:</strong> <%= request.getAttribute("email") %></p>
+</body>
+</html>
+ID: 2151031 Page No: 40 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 9
+Exp. Name: PHP Basics, Control
+Structures, Built-in Functions, and Form
+Validation
+Date: 2026-03-
+16
+Aim:
+You are given a partially completed PHP program. Your task is to complete the missing
+PHP logic to process form data, apply validations, perform operations, and store the
+results in the specified variables. The HTML structure for displaying results is already
+provided. You must only write the PHP logic inside the marked sections.
+Functional Requirements
+1. Greeting Message
+Assign the string "Welcome to PHP Programming" to the variable $greeting. The
+greeting will be displayed using the existing HTML code.
+2. Retrieve Form Data
+After form submission (POST method), retrieve:
+Name -> $name
+Age -> $age
+Email -> $email
+Password -> $password
+Number 1 -> $number1
+Number 2 -> $number2
+3. Age Validation
+If age is not a valid positive number:
+• Store "Invalid age entered" in $ageMessage.
+• If age is valid, the form accepts the submission.
+4. Built-in PHP Functions
+Using the submitted name:
+• Convert it to uppercase and store in $nameUpper
+• Calculate its length and store in $nameLength
+5. Numerical Operations
+Using $number1 and $number2:
+• Store their addition result in $sum
+• Store their multiplication result in $product
+6. Email and Password Validation
+• Validate the email using filter_var($email, FILTER_VALIDATE_EMAIL), and if it
+returns false, store the message "Invalid email format" in the variable $emailError.
+• Check that the password length is at least 6 characters, and if it is less than 6, store
+the message "Password must be at least 6 characters" in the variable
+$passwordError.
+ID: 2151031 Page No: 41 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+7. Success Message
+• If age is valid, email format is valid, and password length is at least 6 characters,
+store the message "Form submitted successfully" in the variable
+$successMessage, and it will be displayed below the form after successful
+submission of the form
+Note:
+• Do NOT modify the HTML structure or the existing variable names.
+Source Code:
+ID: 2151031 Page No: 42 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+PHP_Basics_Form/index.php
+<?php
+// ------------------------------------------------
+// TODO 1: Assign greeting message to $greeting
+// ------------------------------------------------
+$greeting = "Welcome to PHP Programming";
+// Initialize variables
+$name = "";
+$age = "";
+$email = "";
+$password = "";
+$number1 = "";
+$number2 = "";
+$ageMessage = "";
+$nameUpper = "";
+$nameLength = "";
+$sum = "";
+$product = "";
+$emailError = "";
+$passwordError = "";
+$successMessage = "";
+// ------------------------------------------------
+// TODO: Write all processing logic inside this block
+// ------------------------------------------------
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+ // 1. Retrieve form values
+$name = $_POST["name"];
+$age = $_POST["age"];
+$email = $_POST["email"];
+$password = $_POST["password"];
+$number1 = $_POST["number1"];
+$number2 = $_POST["number2"];
+ // 2. Validate age
+if(!is_numeric($age)|| $age<=0){
+$ageMessage="Invalid age entered";
+}
+ // 3. Apply built-in functions
+$nameUpper=strtoupper($name);
+$nameLength=strlen($name);
+ID: 2151031 Page No: 43 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+ // 4. Perform arithmetic operations
+$sum=$number1+$number2;
+$product=$number1*$number2;
+ // 5. Validate email
+if(!filter_var($email,FILTER_VALIDATE_EMAIL)){
+$emailError="Invalid email format";
+}
+ // 6. Validate password
+if(strlen($password)<6){
+$passwordError="Password must be at least 6 characters";
+}
+ // 7. Set success message if no errors
+if(empty($ageMessage)&&
+empty($emailError)&&empty($passwordError)){
+$successMessage="Form submitted successfully";
+}
+}
+?>
+<!DOCTYPE html>
+<html>
+<body>
+<h2><?php echo $greeting; ?></h2>
+<h3>User Form</h3>
+<form method="post">
+ Name:
+ <input type="text" name="name">
+ <br><br>
+ Age:
+ <input type="text" name="age">
+ <br>
+ <span style="color:blue"><?php echo $ageMessage; ?></span>
+ <br><br>
+ Email:
+ <input type="text" name="email">
+ <span style="color:red"><?php echo $emailError; ?></span>
+ <br><br>
+ Password:
+ <input type="password" name="password">
+ <span style="color:red"><?php echo $passwordError; ?></span>
+ <br><br>
+ID: 2151031 Page No: 44 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+ Number 1:
+ <input type="text" name="number1">
+ <br><br>
+ Number 2:
+ <input type="text" name="number2">
+ <br><br>
+ <input type="submit" value="Submit">
+</form>
+<h3>Results</h3>
+<p>Uppercase Name: <?php echo $nameUpper; ?></p>
+<p>Name Length: <?php echo $nameLength; ?></p>
+<p>Sum: <?php echo $sum; ?></p>
+<p>Product: <?php echo $product; ?></p>
+<p style="color:green"><?php echo $successMessage; ?></p>
+</body>
+</html>
+ID: 2151031 Page No: 45 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 10
+Exp. Name: Create the XML Structure for
+Book Details
+Date: 2026-03-
+16
+Aim:
+You are developing a Book Management System where book details are stored in XML
+format. The XML file will be processed internally using PHP and transformed using an
+existing XSL stylesheet to display the data in a formatted HTML table.
+All supporting files required for validation and transformation are already implemented:
+• books.dtd (validates XML structure)
+• books.xsd (enforces element data types and constraints)
+• books.xsl (formats XML into an HTML table)
+• index.php (loads and transforms the XML using XSLT)
+Requirements for books.xml:
+XML version is already declared at the top of the file.
+You must:
+• Reference the DTD file named books.dtd for the root element books.
+• Use <books> as the root element.
+• Include exactly three <book> elements inside <books>.
+• Each <book> element must contain the following child elements in this exact
+order:
+<title>
+<author>
+<isbn>
+<price>
+Ensure:
+• All elements are properly opened and closed.
+• The XML is well-formed.
+• <price> contains a numeric value.
+• The structure strictly matches what is defined in books.dtd.
+Data to be Included (Must Match Exactly)
+Book 1
+Title: The Alchemist
+Author: Paulo Coelho
+ISBN: 9780061122415
+Price: 350
+Book 2
+Title: Clean Code
+Author: Robert C. Martin
+ISBN: 9780132350884
+Price: 550
+Book 3
+ID: 2151031 Page No: 46 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+T
+i
+t
+l
+e: A
+t
+o
+m
+i
+c
+H
+a
+b
+i
+t
+s
+A
+u
+t
+h
+o
+r: J
+a
+m
+e
+s
+C
+l
+e
+a
+r
+I
+S
+B
+N: 9
+7
+8
+0
+7
+3
+5
+2
+1
+1
+2
+9
+2
+P
+r
+i
+c
+e: 4
+0
+0
+Source Code:
+XML_Books_Project/books.dtd
+<!ELEMENT books (book+)>
+<!ELEMENT book (title, author, isbn, price)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT author (#PCDATA)>
+<!ELEMENT isbn (#PCDATA)>
+<!ELEMENT price (#PCDATA)>
+ID: 2151031 Page No: 47 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+XML_Books_Project/books.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ TODO:
+ 1. Add the correct DOCTYPE declaration to reference the "books.dtd"
+file.
+ 2. The root element must be <books>.
+ 3. Add exactly three <book> elements inside <books>.
+ 4. Each <book> must contain the following child elements in this
+exact order:
+ - <title>
+ - <author>
+ - <isbn>
+ - <price>
+ 5. Use the exact data provided in the question.
+ 6. Maintain proper XML syntax (all tags must be properly closed).
+-->
+<!-- Root element must be <books> -->
+ <!-- Book 1 -->
+ <!-- Add title, author, isbn, and price -->
+<books>
+<book>
+<title>The Alchemist</title>
+<author>Paulo Coelho</author>
+<isbn>9780061122415</isbn>
+<price>350</price>
+</book>
+<book>
+<title>Clean Code</title>
+<author>Robert C. Martin</author>
+<isbn>9780132350884</isbn>
+<price>550</price>
+</book>
+<book>
+<title>Atomic Habits</title>
+<author>James Clear</author>
+ID: 2151031 Page No: 48 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+<isbn>9780735211292</isbn>
+<price>400</price>
+</book>
+</books>
+ <!-- Book 2 -->
+ <!-- Add title, author, isbn, and price -->
+ <!-- Book 3 -->
+ <!-- Add title, author, isbn, and price --> XML_Books_Project/books.xsd
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+ <xs:element name="books">
+ <xs:complexType>
+ <xs:sequence>
+ <xs:element name="book" maxOccurs="unbounded">
+ <xs:complexType>
+ <xs:sequence>
+ <xs:element name="title" type="xs:string"/>
+ <xs:element name="author" type="xs:string"/>
+ <xs:element name="isbn" type="xs:string"/>
+ <xs:element name="price" type="xs:decimal"/>
+ </xs:sequence>
+ </xs:complexType>
+ </xs:element>
+ </xs:sequence>
+ </xs:complexType>
+ </xs:element>
+</xs:schema>
+ID: 2151031 Page No: 49 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+XML_Books_Project/books.xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
+ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:template match="/">
+<html>
+<body>
+<h2>Book Details</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+<tr>
+ <th>Title</th>
+ <th>Author</th>
+ <th>ISBN</th>
+ <th>Price</th>
+</tr>
+<xsl:for-each select="books/book">
+<tr>
+ <td><xsl:value-of select="title"/></td>
+ <td><xsl:value-of select="author"/></td>
+ <td><xsl:value-of select="isbn"/></td>
+ <td><xsl:value-of select="price"/></td>
+</tr>
+</xsl:for-each>
+</table>
+</body>
+</html>
+</xsl:template>
+</xsl:stylesheet>
+ID: 2151031 Page No: 50 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 11
+Exp. Name: Display Book Details Using
+XML, XSL, and PHP
+Date: 2026-03-
+16
+Aim:
+You are provided with a partially completed PHP file (index.php) for an XML-based Book
+Management System.
+The project already contains the required XML-related files:
+• An XML file named books.xml (contains book data)
+• An XSL file named books.xsl (used to format XML into an HTML table)
+• A DTD file namedd books.dtd validating the XML structure
+• An XSD file named books.xsd enforcing data constraints
+Your task is to complete index.php to apply an XSL transformation using PHP and display
+the formatted result in the browser.
+Inside index.php, you must:
+• Create a DOMDocument object and use its load() method to load the XML file
+named books.xml.
+• Create another DOMDocument object and use its load() method to load the XSL
+file named books.xsl.
+• Create an XSLTProcessor object to handle the transformation process.
+• Use the importStylesheet() method of the XSLTProcessor class to import the
+loaded XSL document.
+• Apply the transformation using the transformToXML() method, passing the
+loaded XML document as a parameter.
+• Display the transformed output in the browser using echo.
+Note:
+• When executed in the browser, the page should display a formatted HTML table
+showing book details (Title, Author, ISBN, and Price). The output must be
+generated by applying the XSL transformation to the XML file using PHP.
+Source Code:
+ID: 2151031 Page No: 51 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+XML_Books_Project/index.php
+<?php
+// Load XML
+$xml=new DOMDocument();
+$xml->load('books.xml');
+// Load XSL
+// Configure XSLT
+$xsl=new DOMDocument();
+$xsl->load('books.xsl');
+$processor=new XSLTProcessor();
+$processor->importStylesheet($xsl);
+// Transform and display
+echo $processor->transformToXML($xml);
+?>
+ID: 2151031 Page No: 52 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 12
+Exp. Name: Angular Student Result
+Application – Template
+Implementation
+Date: 2026-03-
+16
+Aim:
+You are developing a Student Result Application using Angular Standalone Components.
+The project setup is already completed. All TypeScript logic and configuration files are
+already implemented. The component class already contains:
+• A string property named studentName
+• A numeric property named marks
+• A method getResult() that returns "Pass" or "Fail" based on marks
+• A method resetForm() that clears the form values
+• Required Angular modules (FormsModule and CommonModule) already imported
+Your task is to complete only the HTML template file:
+src/app/app.html
+Requirements for app.html
+1. Student Name Input
+• Create a text input field.
+• Bind it using two-way data binding with the property studentName using
+[(ngModel)].
+2. Marks Input
+• Create a number input field.
+• Bind it using two-way data binding with the property marks using [(ngModel)].
+3. Conditional Result Section
+• Display the result section only if a student name is entered.
+• Use Angular’s structural directive *ngIf with the property studentName.
+4. Result Display
+Inside the result section:
+• Display the result inside a <span> element.
+• Use {{ getResult() }} for interpolation.
+• Use [ngClass] to:
+1. Apply CSS class pass if marks >= 50 Apply CSS class fail if marks < 50
+• Use [ngStyle] to make the result text bold.
+5. Reset Button
+• The Reset button is already provided.
+• Do not modify the button.
+• It calls the existing resetForm() method.
+Source Code:
+ID: 2151031 Page No: 53 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+student-app/src/app/app.css
+.pass {
+ color: green; }
+.fail {
+ color: red; }
+ID: 2151031 Page No: 54 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+student-app/src/app/app.html
+<h2>Student Result App</h2>
+<label>Name:</label>
+<!-- Write your code here:
+ Create a text input
+ Bind it using ngModel with studentName
+-->
+<input type="text" [(ngModel)]="studentName">
+<br><br>
+<label>Marks:</label>
+<!-- Write your code here:
+ Create a number input
+ Bind it using ngModel with marks
+-->
+<input type="number" [(ngModel)]="marks">
+<br><br>
+<!-- Write your code here:
+ Use *ngIf to display result section only if studentName is entered
+-->
+<div *ngIf="studentName">
+ <h3>
+ Result:
+ <!-- Write your code here:
+ Use ngClass to apply:
+ 'pass' class if marks >= 50
+ 'fail' class if marks < 50
+ Use ngStyle to make font-weight bold
+ Display result using {{ getResult() }}
+ -->
+ <span [ngClass]="{'pass': marks >= 50, 'fail': marks < 50}"
+[ngStyle]="{'font-weight': 'bold'}">
+ {{getResult()}}
+ </span>
+ </h3>
+</div>
+<br>
+<button (click)="resetForm()">Reset</button>
+ID: 2151031 Page No: 55 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+student-app/src/main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
+bootstrapApplication(App)
+ .catch((err) => console.error(err));
+ID: 2151031 Page No: 56 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 13
+Exp. Name: Angular Student Result
+Application – Component Logic
+Implementation
+Date: 2026-03-
+16
+Aim:
+You are developing the component logic for a Student Result Application using Angular
+Standalone Components.
+The HTML template (app.html) is already fully implemented with:
+• Two input fields bound using [(ngModel)]
+• Conditional result display using *ngIf
+• Dynamic styling using ngClass
+• Bold styling using ngStyle
+• A Reset button that calls resetForm()
+Your task is to complete the TypeScript logic in src/app/app.ts
+Requirements for app.ts
+Inside the App class, implement the following:
+1. Model Properties
+Declare the following properties exactly with these names and types:
+• studentName → type string
+• marks → type number
+These properties are already referenced in the hidden HTML template using
+[(ngModel)], so the names must match exactly.
+2. Result Logic
+Implement the method:
+• getResult(): string
+Logic:
+• If marks is greater than or equal to 50 → return "Pass"
+• If marks is less than 50 → return "Fail"
+This method is already used in the template via interpolation.
+3. Reset Method
+Implement the method:
+• resetForm(): void
+This method must:
+• Clear studentName
+• Reset marks to 0
+The template already calls this method using a button click event, so the method name
+must remain exactly resetForm().
+Source Code:
+ID: 2151031 Page No: 57 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+student-app/src/app/app.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+@Component({
+ selector: 'app-root',
+ standalone: true,
+ imports: [CommonModule, FormsModule],
+ templateUrl: './app.html',
+ styleUrl: './app.css'
+})
+export class App {
+ /*
+ TODO:
+ 1. Declare a string property studentName
+ 2. Declare a number property marks
+ */
+ studentName: string = '';
+ marks: number = 0;
+ /*
+ TODO:
+ Implement getResult() method:
+ - Return 'Pass' if marks >= 50
+ - Return 'Fail' otherwise
+ */
+ getResult(): string {
+ if(this.marks>=50){return 'Pass';}
+
+
+ else{return 'Fail';}// Replace with proper logic
+
+}
+ /*
+ TODO:
+ Implement resetForm() method:
+ - Clear studentName
+ - Reset marks to 0
+ */
+ resetForm(): void {
+ // Write your logic here
+ this.studentName='';
+ID: 2151031 Page No: 58 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+ this.marks=0;
+
+}
+}student-app/src/main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
+bootstrapApplication(App)
+ .catch((err) => console.error(err));
+ID: 2151031 Page No: 59 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+S.No: 14
+Exp. Name: Student Filter Application
+Using Angular
+Date: 2026-03-
+16
+Aim:
+You are developing a Student Filter Application using the latest Angular (Standalone
+Component with TypeScript). The complete Angular project structure has already been
+created. All configuration files and styles are provided. You are required to complete only
+the necessary sections inside:
+src/app/app.ts
+src/app/app.html
+The application contains:
+• A text input field for Student Name
+• A number input field for Marks
+• A section that displays formatted output
+Both input fields must use [(ngModel)] for two-way data binding.
+Functional Requirements
+1. Controller Logic (TypeScript Requirement)
+Inside app.ts:
+• Declare a string variable studentName
+• Declare a number variable marks
+• These variables must store the values entered by the user
+• The component will act as the controller and manage interaction between view
+and model.
+2. Form Binding Requirement
+In app.html:
+• Create a text input field bound to studentName
+• Create a number input field bound to marks
+• Use two-way data binding ([(ngModel)])
+3. Filter (Pipe) Requirement
+• Display formatted output using Angular pipes:
+• Display student name using the lowercase pipe
+• Display marks using the number pipe formatted to 2 decimal places
+Note: Do not modify or remove the existing structure or code. Add your implementation
+only in the specified sections as instructed.
+Source Code:
+ID: 2151031 Page No: 60 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+filter-app/src/app/app.html
+<h2>Student Filter Application</h2>
+<!-- ===============================
+ Input Section
+================================ -->
+<label>Student Name:</label>
+<!--
+ Write your code here:
+ Create a text input field
+ Bind it to studentName using two-way binding
+-->
+<input type="text" [(ngModel)]="studentName">
+<br><br>
+<label>Marks:</label>
+<!--
+ Write your code here:
+ Create a number input field
+ Bind it to marks using two-way binding
+-->
+<input type="number" [(ngModel)]="marks">
+<hr>
+<h3>Formatted Output</h3>
+<p>
+ Name (lowercase):
+ <!--
+ Write your code to display studentName using lowercase pipe
+ -->
+{{studentName | lowercase}}
+</p>
+<p>
+ Marks (2 decimal format):
+ <!--
+ Write your code to display marks using number pipe
+ Format: 2 decimal places
+ -->
+ID: 2151031 Page No: 61 K.Ramakrishnan College of Engineering 2023-2050-Faculty
+{{marks | number:'1.2-2'}}
+</p> filter-app/src/app/app.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+@Component({
+ selector: 'app-root',
+ standalone: true,
+ imports: [CommonModule, FormsModule],
+ templateUrl: './app.html',
+ styleUrl: './app.css'
+})
+export class App {
+ // ===============================
+ // Model Properties
+ // ===============================
+ /*
+ Write your code here:
+ 1. Declare a string variable named studentName
+ 2. Declare a number variable named marks
+ These variables should store user input values.
+ */
+studentName:string='';
+marks:number =0; }
